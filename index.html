@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online Image Converter: JPG to PNG, WebP Converter, BMP & More</title>
+    <meta name="description"
+        content="Fastest free online image converter. Convert JPG to PNG, PNG to WebP, BMP to GIF, and more instantly. Secure, no uploads – high-quality, lossless options available.">
+    <meta name="keywords"
+        content="free online image converter, convert image to jpg, png to webp, image format converter, bmp to png, gif converter online, ico maker free, lossless image conversion, jpg to png converter, webp to jpg, gif to png, png to gif converter, online image converter free, batch image converter, convert png to jpg free, image compressor online, resize image online, convert webp to png, free gif maker, ico to png, bmp converter online, heic to jpg, tiff to jpg converter, svg to png, pdf to image converter, image to pdf converter, animated gif converter, high quality image converter, secure image converter, no watermark image converter, fast image format changer, webp optimizer, png compressor, jpg optimizer, convert multiple images, drag and drop image converter, mobile image converter, desktop image converter free, api image converter, bulk image format converter">
+    <meta name="author" content="Image Converter Pro">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yoursite.com/image-converter">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Free Online Image Converter: Instant JPG, PNG, WebP Conversions">
+    <meta property="og:description"
+        content="Convert images securely in-browser. Supports JPG, PNG, WebP, BMP, GIF, ICO. No sign-up required.">
+    <meta property="og:image" content="https://yoursite.com/og-image-converter.jpg">
+    <meta property="og:url" content="https://yoursite.com/image-converter">
+    <meta property="og:type" content="website">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Image Converter">
+    <meta name="twitter:description" content="Instant, secure image format changes.">
+    <meta name="twitter:image" content="https://yoursite.com/twitter-image-converter.jpg">
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Image Converter Pro",
+        "description": "Free online tool to convert images between JPG, PNG, WebP, BMP, GIF, and ICO formats securely.",
+        "url": "https://yoursite.com/image-converter",
+        "applicationCategory": "MultimediaApplication",
+        "featureList": ["Secure client-side processing", "Supports lossless conversion", "Quality control slider", "Drag-and-drop upload"],
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "operatingSystem": "Any modern browser"
+    }
+    </script>
+    <style>
+        :root {
+            --color-primary: #667eea;
+            --color-secondary: #764ba2;
+            --color-background-start: #667eea;
+            --color-background-end: #764ba2;
+            --color-white: white;
+            --color-text-dark: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--color-background-start) 0%, var(--color-background-end) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--color-text-dark);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: var(--color-white);
+            margin-bottom: 40px;
+            animation: fadeIn .8s ease-in;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, .2);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: .9;
+        }
+
+        .converter-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .3);
+            animation: slideUp .8s ease-out;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--color-primary);
+            border-radius: 15px;
+            padding: 60px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all .3s ease;
+            background: #f8f9ff;
+            margin-bottom: 30px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--color-secondary);
+            background: #f0f2ff;
+            transform: translateY(-2px);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--color-secondary);
+            background: #e8ebff;
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .upload-text {
+            font-size: 1.2em;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .upload-subtext {
+            color: #666;
+            font-size: .9em;
+        }
+
+        input[type=file] {
+            display: none;
+        }
+
+        .preview-section {
+            display: none;
+            margin-bottom: 30px;
+        }
+
+        .preview-section.active {
+            display: block;
+            animation: fadeIn .5s ease-in;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .2);
+        }
+
+        .format-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .format-btn {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: var(--color-white);
+            cursor: pointer;
+            transition: all .3s ease;
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            min-height: 44px;
+        }
+
+        .format-btn:hover:not(:disabled) {
+            border-color: var(--color-primary);
+            background: #f8f9ff;
+            transform: translateY(-2px);
+        }
+
+        .format-btn.selected {
+            border-color: var(--color-primary);
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: var(--color-white);
+        }
+
+        .format-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .quality-control {
+            margin: 30px 0;
+            display: none;
+        }
+
+        .quality-control.active {
+            display: block;
+        }
+
+        .quality-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--color-text-dark);
+        }
+
+        .quality-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .quality-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            cursor: pointer;
+        }
+
+        .quality-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            cursor: pointer;
+            border: none;
+        }
+
+        .convert-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: var(--color-white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s ease;
+            margin-top: 20px;
+            min-height: 44px;
+        }
+
+        .convert-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, .4);
+        }
+
+        .convert-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .download-section {
+            display: none;
+            text-align: center;
+            margin-top: 30px;
+            padding: 30px;
+            background: #f8f9ff;
+            border-radius: 15px;
+        }
+
+        .download-section.active {
+            display: block;
+            animation: fadeIn .5s ease-in;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: var(--color-white);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all .3s ease;
+            margin-top: 15px;
+            min-height: 44px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(40, 167, 69, .4);
+        }
+
+        .info-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(255, 255, 255, .95);
+            border-radius: 20px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .info-section h2 {
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .info-section p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .info-section ul {
+            margin-left: 20px;
+        }
+
+        .info-section li {
+            margin-bottom: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            padding: 25px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform .3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            font-size: .9em;
+            color: #666;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--color-white);
+            margin-top: 50px;
+            padding: 20px;
+            opacity: .9;
+        }
+
+        footer a {
+            color: var(--color-white);
+            text-decoration: underline;
+        }
+
+        #loadingSpinner {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        #loadingSpinner .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--color-primary);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            margin: 0 auto 10px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width:768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .converter-card {
+                padding: 25px;
+            }
+
+            .format-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" role="main">
+        <header>
+            <h1>🖼️ Free Online Image Converter</h1>
+            <p class="subtitle">Instantly convert JPG to PNG, PNG to WebP, and more – Secure & Free</p>
+        </header>
+        <div class="converter-card" role="form" aria-label="Free Online Image Converter Tool">
+            <div class="upload-area" id="uploadArea" tabindex="0" role="button"
+                aria-labelledby="uploadText uploadSubtext">
+                <div class="upload-icon" aria-hidden="true">📁</div>
+                <div class="upload-text" id="uploadText">Click or drag & drop to upload image</div>
+                <div class="upload-subtext" id="uploadSubtext">Supports JPG, PNG, WebP, BMP, GIF, ICO for free
+                    conversion</div>
+                <input type="file" id="fileInput" accept="image/*" aria-label="Select image file for format conversion">
+            </div>
+            <div class="preview-section" id="previewSection">
+                <img id="imagePreview" class="image-preview" src="" alt="Preview of uploaded image for conversion"
+                    aria-live="polite">
+                <h3 style="margin-bottom:15px;color:var(--color-primary);">Choose Output Format for Conversion:</h3>
+                <div class="format-selector" role="radiogroup" aria-label="Select output image format">
+                    <button class="format-btn" data-format="image/jpeg" data-ext="jpg" role="radio" aria-checked="false"
+                        tabindex="-1">JPG</button>
+                    <button class="format-btn" data-format="image/png" data-ext="png" role="radio" aria-checked="false"
+                        tabindex="-1">PNG (Lossless)</button>
+                    <button class="format-btn" data-format="image/webp" data-ext="webp" role="radio"
+                        aria-checked="false" tabindex="-1">WebP</button>
+                    <button class="format-btn" data-format="image/bmp" data-ext="bmp" role="radio" aria-checked="false"
+                        tabindex="-1">BMP</button>
+                    <button class="format-btn" data-format="image/gif" data-ext="gif" role="radio" aria-checked="false"
+                        tabindex="-1">GIF</button>
+                    <button class="format-btn" data-format="image/x-icon" data-ext="ico" role="radio"
+                        aria-checked="false" tabindex="-1" disabled
+                        title="ICO limited support; use PNG for favicons">ICO</button>
+                </div>
+                <div class="quality-control" id="qualityControl">
+                    <div class="quality-label">
+                        <span>Output Quality (for JPG/WebP):</span>
+                        <span id="qualityValue">90%</span>
+                    </div>
+                    <input type="range" class="quality-slider" id="qualitySlider" min="1" max="100" value="90"
+                        aria-valuemin="1" aria-valuemax="100" aria-valuenow="90" aria-label="Quality slider">
+                    <p style="font-size:.8em;color:#666;margin-top:5px;">Higher quality = larger file; adjust for
+                        balance.</p>
+                </div>
+                <button class="convert-btn" id="convertBtn" disabled aria-busy="true">Select format to start
+                    conversion</button>
+                <div id="loadingSpinner">
+                    <div class="spinner"></div>
+                    <span style="color:var(--color-primary);">Converting...</span>
+                </div>
+            </div>
+            <div class="download-section" id="downloadSection" aria-live="assertive">
+                <h3 style="color:#28a745;margin-bottom:10px;">✅ Image Converted Successfully!</h3>
+                <p id="downloadMessage">Download your new file below.</p>
+                <a href="#" class="download-btn" id="downloadBtn" role="button" download>📥 Download Converted Image</a>
+                <button class="convert-btn" id="newConversionBtn" style="margin-top:15px;background:#f0ad4e;">🔄 New
+                    Image Conversion</button>
+            </div>
+        </div>
+        <section class="info-section" aria-labelledby="infoTitle">
+            <h2 id="infoTitle">Why Choose Our Free Online Image Converter?</h2>
+            <p>This <strong>free online image converter</strong> processes everything client-side for ultimate privacy.
+                No uploads to servers – convert <strong>JPG to PNG</strong>, <strong>PNG to WebP</strong> for smaller
+                sizes, or any format instantly. Ideal for web devs needing <strong>lossless image conversion</strong> or
+                quick <strong>BMP to GIF</strong> changes.</p>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon" aria-hidden="true">🚀</div>
+                    <h3>Lightning-Fast</h3>
+                    <p>Browser-based conversion in seconds – no waiting for uploads.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon" aria-hidden="true">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>Your images stay local; zero data shared.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon" aria-hidden="true">⚙️</div>
+                    <h3>Custom Quality</h3>
+                    <p>Slider for JPG/WebP: Balance size vs. sharpness perfectly.</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon" aria-hidden="true">🌐</div>
+                    <h3>Universal Support</h3>
+                    <p>Works on all devices; exports to all major formats.</p>
+                </div>
+            </div>
+            <h2>Supported Formats & Use Cases</h2>
+            <ul style="line-height:1.8;color:#555;margin-top:15px;">
+                <li><strong>JPG/JPEG:</strong> Best for photos; lossy compression reduces size.</li>
+                <li><strong>PNG:</strong> Transparent backgrounds, lossless – great for logos.</li>
+                <li><strong>WebP:</strong> Google's efficient format; up to 30% smaller than JPG.</li>
+                <li><strong>BMP:</strong> Uncompressed; use for raw editing.</li>
+                <li><strong>GIF:</strong> Animated or simple graphics.</li>
+                <li><strong>ICO:</strong> Favicons; fallback to PNG if needed.</li>
+            </ul>
+            <p><a href="/image-compressor" style="color:var(--color-primary);">Related: Try our Image Compressor
+                    Tool</a></p>
+        </section>
+        <footer>
+            <p>&copy; 2025 Image Converter Pro. <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms</a> |
+                Built for seamless <strong>image format conversion</strong>.</p>
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const elements = {
+                uploadArea: document.getElementById('uploadArea'),
+                fileInput: document.getElementById('fileInput'),
+                previewSection: document.getElementById('previewSection'),
+                imagePreview: document.getElementById('imagePreview'),
+                formatBtns: document.querySelectorAll('.format-btn'),
+                qualityControl: document.getElementById('qualityControl'),
+                qualitySlider: document.getElementById('qualitySlider'),
+                qualityValue: document.getElementById('qualityValue'),
+                convertBtn: document.getElementById('convertBtn'),
+                downloadSection: document.getElementById('downloadSection'),
+                downloadBtn: document.getElementById('downloadBtn'),
+                downloadMessage: document.getElementById('downloadMessage'),
+                newConversionBtn: document.getElementById('newConversionBtn'),
+                loadingSpinner: document.getElementById('loadingSpinner')
+            };
+
+            let state = {
+                selectedFile: null,
+                selectedFormat: null,
+                selectedExt: null
+            };
+
+            function init() {
+                elements.uploadArea.addEventListener('click', () => elements.fileInput.click());
+                elements.uploadArea.addEventListener('dragover', handleDragOver);
+                elements.uploadArea.addEventListener('dragleave', handleDragLeave);
+                elements.uploadArea.addEventListener('drop', handleDrop);
+                elements.fileInput.addEventListener('change', e => handleFileSelect(e.target.files[0]));
+                elements.formatBtns.forEach(btn => btn.addEventListener('click', handleFormatSelect));
+                elements.qualitySlider.addEventListener('input', handleQualityChange);
+                elements.convertBtn.addEventListener('click', handleConvert);
+                elements.newConversionBtn.addEventListener('click', () => resetUI(false));
+            }
+
+            function resetUI(keepImage = false) {
+                elements.downloadSection.classList.remove('active');
+                elements.convertBtn.disabled = true;
+                elements.convertBtn.textContent = 'Select format to start conversion';
+                elements.convertBtn.setAttribute('aria-busy', 'true');
+                elements.formatBtns.forEach(btn => {
+                    btn.classList.remove('selected');
+                    btn.setAttribute('aria-checked', 'false');
+                });
+                elements.qualityControl.classList.remove('active');
+
+                if (!keepImage) {
+                    state.selectedFile = null;
+                    state.selectedFormat = null;
+                    state.selectedExt = null;
+                    elements.imagePreview.src = '';
+                    elements.previewSection.classList.remove('active');
+                    elements.fileInput.value = '';
+                }
+            }
+
+            function handleFileSelect(file) {
+                if (!file || !file.type.startsWith('image/')) {
+                    alert('Please select a valid image file.');
+                    return;
+                }
+
+                resetUI(false);
+                state.selectedFile = file;
+
+                const reader = new FileReader();
+                reader.onload = e => {
+                    elements.imagePreview.src = e.target.result;
+                    elements.imagePreview.alt = `Preview: ${file.name} for format conversion`;
+                    elements.previewSection.classList.add('active');
+                    updateConvertButton();
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function handleFormatSelect(event) {
+                const btn = event.currentTarget;
+
+                if (btn.disabled) return;
+
+                elements.formatBtns.forEach(b => {
+                    b.classList.remove('selected');
+                    b.setAttribute('aria-checked', 'false');
+                });
+
+                btn.classList.add('selected');
+                btn.setAttribute('aria-checked', 'true');
+                state.selectedFormat = btn.dataset.format;
+                state.selectedExt = btn.dataset.ext;
+
+                if (state.selectedFormat === 'image/jpeg' || state.selectedFormat === 'image/webp') {
+                    elements.qualityControl.classList.add('active');
+                } else {
+                    elements.qualityControl.classList.remove('active');
+                }
+
+                updateConvertButton();
+            }
+
+            function handleQualityChange(event) {
+                elements.qualityValue.textContent = `${event.target.value}%`;
+                elements.qualitySlider.setAttribute('aria-valuenow', event.target.value);
+            }
+
+            function updateConvertButton() {
+                if (state.selectedFile && state.selectedFormat) {
+                    elements.convertBtn.disabled = false;
+                    elements.convertBtn.textContent = `Convert to ${state.selectedExt.toUpperCase()}`;
+                    elements.convertBtn.setAttribute('aria-busy', 'false');
+                }
+            }
+
+            function handleConvert() {
+                if (!state.selectedFile || !state.selectedFormat) return;
+
+                elements.convertBtn.disabled = true;
+                elements.convertBtn.textContent = 'Processing...';
+                elements.convertBtn.setAttribute('aria-busy', 'true');
+                elements.loadingSpinner.style.display = 'block';
+
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+
+                    const quality = elements.qualitySlider.value / 100;
+
+                    canvas.toBlob(blob => {
+                        if (!blob) {
+                            alert('Conversion failed. Try another format.');
+                            resetConvertButton();
+                            return;
+                        }
+
+                        const url = URL.createObjectURL(blob);
+                        const fileName = state.selectedFile.name.replace(/\.[^/.]+$/, '');
+                        const newFileName = `${fileName}.${state.selectedExt}`;
+
+                        elements.downloadBtn.href = url;
+                        elements.downloadBtn.download = newFileName;
+                        elements.downloadMessage.textContent = `Download your new ${state.selectedExt.toUpperCase()} file below.`;
+                        elements.downloadSection.classList.add('active');
+                        elements.previewSection.classList.remove('active');
+                        elements.loadingSpinner.style.display = 'none';
+
+                        setTimeout(() => URL.revokeObjectURL(url), 60000);
+                    }, state.selectedFormat, quality);
+                };
+
+                img.onerror = () => {
+                    alert('Unable to process image. Ensure it\'s a valid format.');
+                    resetConvertButton();
+                };
+
+                img.src = elements.imagePreview.src;
+            }
+
+            function resetConvertButton() {
+                elements.loadingSpinner.style.display = 'none';
+                elements.convertBtn.disabled = false;
+                elements.convertBtn.textContent = `Convert to ${state.selectedExt.toUpperCase()}`;
+                elements.convertBtn.setAttribute('aria-busy', 'false');
+            }
+
+            function handleDragOver(event) {
+                event.preventDefault();
+                elements.uploadArea.classList.add('dragover');
+            }
+
+            function handleDragLeave(event) {
+                event.preventDefault();
+                elements.uploadArea.classList.remove('dragover');
+            }
+
+            function handleDrop(event) {
+                event.preventDefault();
+                elements.uploadArea.classList.remove('dragover');
+                const file = event.dataTransfer.files[0];
+                if (file) handleFileSelect(file);
+            }
+
+            init();
+        })();
+    </script>
+</body>
+
+</html>
